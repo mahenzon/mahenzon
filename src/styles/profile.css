@@ -270,7 +270,7 @@ h1 {
 [data-effect="swap"].changed img { transform: scale(1.11); }
 [data-effect="zoom"].changed img { transform: scale(2.35); }
 
-.preview button {
+.preview-toggle {
   position: absolute;
   bottom: 6%;
   right: 4%;
@@ -289,10 +289,10 @@ h1 {
   cursor: pointer;
 }
 
-.preview button:hover { background: var(--ink); color: white; }
-.preview button svg + svg { display: none; }
-.changed button svg + svg { display: block; }
-.changed button svg:first-child:not(:only-child) { display: none; }
+.preview-toggle:hover { background: var(--ink); color: white; }
+.preview-toggle svg + svg { display: none; }
+.changed .preview-toggle svg + svg { display: block; }
+.changed .preview-toggle svg:first-child:not(:only-child) { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-effect="zoom"] img { transition: transform 0.32s ease; }
@@ -382,7 +382,7 @@ footer :where(a) { min-height: 38px; }
   [data-project="python-breakthrough"] img { object-fit: contain; }
   .projects h3 { font-size: clamp(1.1875rem, 5.75vw, 1.5625rem); margin: 0; }
   .projects p { align-self: start; font-size: clamp(0.875rem, 4.1vw, 1.0625rem); }
-  .preview button { width: 32px; right: 6px; bottom: 6px; }
+  .preview-toggle { width: 32px; right: 6px; bottom: 6px; }
 
   footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
   footer .top { grid-area: 1 / 2 / 3 / 3; }
@@ -401,6 +401,6 @@ footer :where(a) { min-height: 38px; }
   .heading h2 { font-size: 1.4375rem; }
   .heading a { font-size: 0.8125rem; }
   .projects h3 { font-size: 1.125rem; }
-  .preview button { width: 30px; }
+  .preview-toggle { width: 30px; }
   footer .actions { gap: 0.9em; }
 }

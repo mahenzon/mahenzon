@@ -5,7 +5,7 @@
 https://github.com/mahenzon/embroidery-pattern-generator/blob/2b42bbf992cac5edd9351fc2a72476c081e4bb3c/public/assets/demo/butterfly-flower.svg
 Палитра адаптирована из MakeBead craft-color-codes, https://github.com/makebead/craft-color-codes (CC BY 4.0)
 https://creativecommons.org/licenses/by/4.0/
-Сцены студии из демо Open 360 Link, GimbalDesk (MIT)
+Пульт камеры, снимок интерфейса и сцены студии адаптированы из демо Open 360 Link, GimbalDesk (MIT)
 https://github.com/GimbalDesk/open-360-link/tree/73fe11f67a8f44f67e464a59102d5d79c3a4ec6a/web
 Снимок BroGlow из каталога, интерфейс и модель светофора BroGlow (MIT)
 https://github.com/BroGlow/broglow/tree/645a354e563361668bf841d13be4667b5746c683

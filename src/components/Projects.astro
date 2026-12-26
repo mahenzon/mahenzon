@@ -9,6 +9,7 @@ import ZoomIn from '../icons/zoom-in.svg';
 import ZoomOut from '../icons/zoom-out.svg';
 import { readCatalogue, syncCatalogue } from '../lib/catalogue';
 import { readProjects } from '../lib/projects';
+import CameraPreview from './CameraPreview.astro';
 
 const catalogue = 'https://all.mahenzon.ru/ru/';
 const data = import.meta.env.DEV ? syncCatalogue(source) : readCatalogue();
@@ -27,11 +28,12 @@ const projects = readProjects(source, previews, data);
       <article>
         <div class="preview" data-project={slug} data-effect={preview?.type}>
           <img src={`/assets/img/projects/${image}`} alt={alt} />
-          {preview && preview.type !== 'zoom' && (
+          {preview?.type === 'camera' && <CameraPreview day={preview.day} night={preview.night} />}
+          {preview && 'image' in preview && (
             <img src={`/assets/img/projects/${preview.image}`} alt={preview.alt} hidden />
           )}
-          {preview && (
-            <button type="button" aria-label={preview.show} data-next={preview.reset} hidden>
+          {preview && 'show' in preview && (
+            <button class="preview-toggle" type="button" aria-label={preview.show} data-next={preview.reset} hidden>
               {preview.type === 'swap' && <Rotate aria-hidden="true" />}
               {preview.type === 'zoom' && <><ZoomIn aria-hidden="true" /><ZoomOut aria-hidden="true" /></>}
               {preview.type === 'light' && <><Moon aria-hidden="true" /><Sun aria-hidden="true" /></>}

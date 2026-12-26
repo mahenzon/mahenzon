@@ -53,6 +53,14 @@ await test('images match exact filenames and two-state previews require both fil
   assert.deepEqual(project?.preview, preview);
 });
 
+await test('camera controls keep the interface cover and require both scene files', () => {
+  const preview = { type: 'camera', day: 'day.avif', night: 'night.avif' };
+  const config = stringify({ tool: { preview } });
+  assert.throws(() => readProjects('- tool', config, catalogue, images), /day.avif/);
+  const [project] = readProjects('- tool', config, catalogue, new Set([...images, 'day.avif']));
+  assert.deepEqual(project, { slug: 'tool', ...tool, preview });
+});
+
 function fixture(t: TestContext) {
   const dir = mkdtempSync(join(tmpdir(), 'landing-test-'));
   t.after(() => {

@@ -1,4 +1,4 @@
-for (const button of document.querySelectorAll<HTMLButtonElement>('.preview button')) {
+for (const button of document.querySelectorAll<HTMLButtonElement>('.preview-toggle')) {
   const preview = button.parentElement;
   const label = button.getAttribute('aria-label');
   const next = button.dataset.next;

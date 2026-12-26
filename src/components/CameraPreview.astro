@@ -1,0 +1,61 @@
+---
+import Camera from '../icons/camera.svg';
+import Chevron from '../icons/chevron-up.svg';
+import Moon from '../icons/moon.svg';
+import Sun from '../icons/sun.svg';
+import '../styles/camera.css';
+
+interface Props {
+  day: string;
+  night: string;
+}
+
+const { day, night } = Astro.props;
+const presets = [
+  { label: 'Студия', x: 0, y: 0, zoom: 1 },
+  { label: 'Микрофон', x: 0.7, y: 0.1, zoom: 1.8 },
+  { label: 'Стол', x: -0.12, y: 0.37, zoom: 1.8 },
+];
+const directions = [
+  ['up', 'Наклонить вверх'], ['left', 'Повернуть влево'],
+  ['right', 'Повернуть вправо'], ['down', 'Наклонить вниз'],
+] as const;
+---
+
+<div class="camera-demo" role="group" aria-label="Демонстрация Open 360 Link" hidden
+  style={{ '--day': `url("/assets/img/projects/${day}")`, '--night': `url("/assets/img/projects/${night}")` }}>
+  <div class="camera-bar">
+    <strong><Camera aria-hidden="true" /> Insta360 Link 2</strong>
+    <span>Демо</span>
+    <button type="button" class="camera-night" aria-pressed="false" aria-label="Ночной режим">
+      <Moon aria-hidden="true" /><Sun aria-hidden="true" />
+    </button>
+  </div>
+  <div class="camera-main">
+    <div class="camera-view" role="img" aria-label="Студия"></div>
+    <div class="camera-presets" role="group" aria-label="Ракурс камеры">
+      {presets.map(({ label, x, y, zoom }) => (
+        <button type="button" data-x={x} data-y={y} data-zoom={zoom}>
+          <span class="camera-view"></span>{label}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="camera-tools">
+    <strong>Наведение</strong>
+    <div class="camera-pad">
+      {directions.map(([move, label]) => (
+        <button type="button" data-move={move} aria-label={label}><Chevron aria-hidden="true" /></button>
+      ))}
+      <button type="button" data-move="center" aria-label="Вернуть общий план"></button>
+    </div>
+    <strong>Масштаб</strong>
+    <div class="camera-zoom">
+      <button type="button" data-step="-1" aria-label="Отдалить">−</button>
+      <output aria-label="Масштаб камеры">1,0×</output>
+      <button type="button" data-step="1" aria-label="Приблизить">+</button>
+    </div>
+  </div>
+</div>
+
+<script src="../scripts/camera.ts"></script>

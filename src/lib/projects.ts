@@ -14,6 +14,7 @@ export type Catalogue = z.infer<typeof catalogueSchema>;
 
 const labels = { show: text, reset: text };
 const preview = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('camera'), day: image, night: image }),
   z.strictObject({ type: z.literal('zoom'), ...labels }),
   z.strictObject({ type: z.enum(['swap', 'light']), ...labels, image, alt: text }),
 ]);
@@ -51,7 +52,9 @@ export function readProjects(
     }
     const result = card.parse({ ...project, ...defaults[slug], ...item });
     const files = [result.image];
-    if (result.preview && result.preview.type !== 'zoom') files.push(result.preview.image);
+    const effect = result.preview;
+    if (effect?.type === 'camera') files.push(effect.day, effect.night);
+    if (effect && 'image' in effect) files.push(effect.image);
     for (const file of files) {
       if (!available.has(file)) {
         throw new Error(`projects.yaml (${slug}) missing ${imageDirectory}/${file}`);
