@@ -1,0 +1,30 @@
+---
+import Arrow from '../icons/arrow-up-right.svg';
+import PullRequest from '../icons/git-pull-request.svg';
+import type { Contribution } from '../lib/content';
+
+interface Props {
+  items: Contribution[];
+}
+
+const { items } = Astro.props;
+---
+
+<section id="open-source">
+  <h2>Мой вклад</h2>
+  <ul class="pulls">
+    {items.map(({ project, pr, summary }) => (
+      <li>
+        <a href={pr} target="_blank" rel="noopener noreferrer">
+          <strong><PullRequest aria-hidden="true" /> {project}</strong>
+          <span>
+            {summary.split(/(`[^`]+`)/).map((part, index) =>
+              index % 2 === 1 ? <code>{part.slice(1, -1)}</code> : part
+            )}
+          </span>
+          <b>#{pr.split('/').at(-1)} <Arrow aria-hidden="true" /></b>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

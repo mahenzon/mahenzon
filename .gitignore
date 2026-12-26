@@ -14,7 +14,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+/lib/
 lib64/
 parts/
 sdist/
@@ -202,7 +202,10 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Node (Tailwind build)
+# Astro and local design drafts
 node_modules/
+.astro/
+/.local/
+/prototypes/
 
 .DS_Store

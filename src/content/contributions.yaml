@@ -1,0 +1,15 @@
+- project: Fluidd
+  pr: https://github.com/fluidd-core/fluidd/pull/2093
+  summary: Починил подключение к 3D-принтеру в старых версиях Safari.
+
+- project: Pydantic Settings
+  pr: https://github.com/pydantic/pydantic-settings/pull/724
+  summary: Научил библиотеку читать настройки прямо из пакета.
+
+- project: FastStream
+  pr: https://github.com/ag2ai/faststream/pull/2328
+  summary: Добавил метод `stop()` для брокера и подписчика.
+
+- project: sse-starlette
+  pr: https://github.com/sysid/sse-starlette/pull/202
+  summary: Убрал зависимость тестов пинга от нагрузки на CI.

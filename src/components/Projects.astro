@@ -1,0 +1,49 @@
+---
+import source from '../content/projects.yaml?raw';
+import Arrow from '../icons/arrow-up-right.svg';
+import Moon from '../icons/moon.svg';
+import Rotate from '../icons/rotate-3d.svg';
+import Sun from '../icons/sun.svg';
+import ZoomIn from '../icons/zoom-in.svg';
+import ZoomOut from '../icons/zoom-out.svg';
+import { readProjects } from '../lib/content';
+
+const catalogue = 'https://all.mahenzon.ru/ru/';
+const projects = readProjects(source);
+---
+
+<section id="projects">
+  <div class="heading">
+    <h2>Мои проекты</h2>
+    <a href={catalogue} target="_blank" rel="noopener noreferrer">
+      Весь каталог <Arrow aria-hidden="true" />
+    </a>
+  </div>
+  <div class="projects">
+    {projects.map(({ slug, title, summary, image, alt, preview }) => (
+      <article>
+        <div class="preview" data-effect={preview?.type}>
+          <img src={`/assets/img/projects/${image}`} alt={alt} />
+          {preview && preview.type !== 'zoom' && (
+            <img src={`/assets/img/projects/${preview.image}`} alt={preview.alt} hidden />
+          )}
+          {preview && (
+            <button type="button" aria-label={preview.show} data-next={preview.reset} hidden>
+              {preview.type === 'swap' && <Rotate aria-hidden="true" />}
+              {preview.type === 'zoom' && <><ZoomIn aria-hidden="true" /><ZoomOut aria-hidden="true" /></>}
+              {preview.type === 'light' && <><Moon aria-hidden="true" /><Sun aria-hidden="true" /></>}
+            </button>
+          )}
+        </div>
+        <h3>
+          <a href={`${catalogue}projects/${slug}/`} target="_blank" rel="noopener noreferrer">
+            {title} <Arrow aria-hidden="true" />
+          </a>
+        </h3>
+        <p>{summary}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script src="../scripts/previews.ts"></script>

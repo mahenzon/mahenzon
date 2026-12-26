@@ -1,0 +1,112 @@
+---
+import Contributions from '../components/Contributions.astro';
+import Projects from '../components/Projects.astro';
+import { Content as About } from '../content/about.md';
+import contributionsYaml from '../content/contributions.yaml?raw';
+import Up from '../icons/arrow-up.svg';
+import Arrow from '../icons/arrow-up-right.svg';
+import GitHub from '../icons/brand-github.svg';
+import Telegram from '../icons/brand-telegram.svg';
+import VK from '../icons/brand-vk.svg';
+import YouTube from '../icons/brand-youtube.svg';
+import { readContributions } from '../lib/content';
+import '../styles/profile.css';
+
+const role = 'Бэкенд-разработчик на Python';
+const title = `Сурен Хоренян · ${role}`;
+const telegram = 'https://t.me/mahenzon';
+const contributions = readContributions(contributionsYaml);
+const channels = [
+  { title: 'Telegram', handle: '@Khorenyan', href: 'https://t.me/Khorenyan', icon: Telegram, color: 'telegram' },
+  { title: 'YouTube', handle: '@SurenKhorenyan', href: 'https://www.youtube.com/@SurenKhorenyan/', icon: YouTube, color: 'youtube' },
+  { title: 'Группа ВК', handle: 'SurenKhorenyan', href: 'https://vk.com/SurenKhorenyan', icon: VK, color: 'vk' },
+];
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content="Пишу веб-сервисы и ботов для Telegram, программирую роборуку и участвую в опенсорсе. Мои проекты, каналы и контакты." />
+    <meta name="theme-color" content="#d3dfee" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content="Мои проекты, вклад в опенсорс и контакты." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:url" content={Astro.site?.href} />
+    <meta property="og:image" content={new URL('/assets/img/photo.jpg', Astro.site).href} />
+    <meta property="og:image:alt" content="Сурен Хоренян" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Перейти к содержанию</a>
+    <header id="top">
+      <nav class="wrap" aria-label="На странице">
+        <a class="brand" href="#top">mahenzon<span>.ru</span></a>
+        <a href="#about">Обо мне</a>
+        {contributions.length > 0 && <a class="open-link" href="#open-source">Опенсорс</a>}
+        <a href="#projects">Проекты</a>
+      </nav>
+      <div class="wrap hero">
+        <img class="portrait" src="/assets/img/photo.webp" alt="Сурен Хоренян"
+          width="920" height="920" fetchpriority="high" />
+        <div class="intro">
+          <h1>Сурен<br />Хоренян</h1>
+          <p>{role}</p>
+          <div class="actions">
+            <a href="https://github.com/mahenzon" target="_blank" rel="noopener noreferrer">
+              <GitHub aria-hidden="true" /> GitHub
+            </a>
+            <a href={telegram} target="_blank" rel="noopener noreferrer">
+              <Telegram aria-hidden="true" /> Написать
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="content" class="wrap">
+      <section id="about">
+        <div class="bio">
+          <h2>Обо мне</h2>
+          <About />
+        </div>
+        <div class="channels">
+          <h2>Мои каналы</h2>
+          <ul>
+            {channels.map(({ title, href, handle, icon: Icon, color }) => (
+              <li>
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  <Icon class:list={['badge', color]} aria-hidden="true" />
+                  <strong>{title}</strong>
+                  <span>{handle}</span>
+                  <Arrow aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      {contributions.length > 0 && <Contributions items={contributions} />}
+      <Projects />
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <h2>Написать мне</h2>
+        <div class="actions">
+          <a href={telegram} target="_blank" rel="noopener noreferrer">
+            <Telegram aria-hidden="true" /> Telegram
+          </a>
+          <a href="https://vk.com/mahenzon" target="_blank" rel="noopener noreferrer">
+            <VK aria-hidden="true" /> ВКонтакте
+          </a>
+        </div>
+        <a class="top" href="#top" aria-label="Наверх"><Up aria-hidden="true" /></a>
+      </div>
+    </footer>
+  </body>
+</html>
