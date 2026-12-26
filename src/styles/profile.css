@@ -239,7 +239,7 @@ h1 {
 .contribution:hover b, .heading a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-.projects article { position: relative; }
+.projects article { position: relative; overflow-wrap: anywhere; }
 
 .projects h3 {
   font-size: clamp(1.125rem, 2.65vw, 1.8125rem);
@@ -260,6 +260,8 @@ h1 {
   overflow: hidden;
   border-radius: clamp(13px, 1.77vw, 20px);
 }
+[data-project="broglow"] { background: #e9e6df; }
+[data-project="broglow"] img { object-fit: contain; }
 [data-effect="swap"] { background: #f9e6cd; }
 [data-effect="zoom"] { background: #fdf8ee; }
 [data-effect="light"] { background: #29392e; }
@@ -376,6 +378,8 @@ footer :where(a) { min-height: 38px; }
   .projects article { display: grid; grid-template-columns: 36% 1fr; gap: 6px 5%; align-items: end; }
   .preview { grid-row: span 2; align-self: stretch; min-height: min(28vw, 160px); aspect-ratio: auto; }
   .preview img { position: absolute; }
+  [data-project="python-breakthrough"] { background: #000004; }
+  [data-project="python-breakthrough"] img { object-fit: contain; }
   .projects h3 { font-size: clamp(1.1875rem, 5.75vw, 1.5625rem); margin: 0; }
   .projects p { align-self: start; font-size: clamp(0.875rem, 4.1vw, 1.0625rem); }
   .preview button { width: 32px; right: 6px; bottom: 6px; }

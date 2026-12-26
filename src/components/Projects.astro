@@ -1,15 +1,18 @@
 ---
 import source from '../content/projects.yaml?raw';
+import previews from '../content/project-previews.yaml?raw';
 import Arrow from '../icons/arrow-up-right.svg';
 import Moon from '../icons/moon.svg';
 import Rotate from '../icons/rotate-3d.svg';
 import Sun from '../icons/sun.svg';
 import ZoomIn from '../icons/zoom-in.svg';
 import ZoomOut from '../icons/zoom-out.svg';
-import { readProjects } from '../lib/content';
+import { readCatalogue, syncCatalogue } from '../lib/catalogue';
+import { readProjects } from '../lib/projects';
 
 const catalogue = 'https://all.mahenzon.ru/ru/';
-const projects = readProjects(source);
+const data = import.meta.env.DEV ? syncCatalogue(source) : readCatalogue();
+const projects = readProjects(source, previews, data);
 ---
 
 <section id="projects">
@@ -22,7 +25,7 @@ const projects = readProjects(source);
   <div class="projects">
     {projects.map(({ slug, title, summary, image, alt, preview }) => (
       <article>
-        <div class="preview" data-effect={preview?.type}>
+        <div class="preview" data-project={slug} data-effect={preview?.type}>
           <img src={`/assets/img/projects/${image}`} alt={alt} />
           {preview && preview.type !== 'zoom' && (
             <img src={`/assets/img/projects/${preview.image}`} alt={preview.alt} hidden />

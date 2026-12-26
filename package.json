@@ -10,6 +10,8 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "sync:catalogue": "node scripts/sync-catalogue.ts",
+    "prebuild": "npm run sync:catalogue",
     "build": "astro build",
     "preview": "astro preview",
     "check": "npm run check:types && npm run lint:js && npm run lint:css",

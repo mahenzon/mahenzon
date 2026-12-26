@@ -1,0 +1,26 @@
+# Optional interactive covers, keyed by catalogue slug.
+open-360-link:
+  image: studio-day.avif
+  alt: Студия при дневном свете
+  preview:
+    type: light
+    image: studio-night.avif
+    alt: Студия вечером
+    show: Включить вечерний свет
+    reset: Включить дневной свет
+
+modubox:
+  image: modubox-open.avif
+  alt: Открытый ящик ModuBOX
+  preview:
+    type: swap
+    image: modubox-closed.avif
+    alt: Закрытый ящик ModuBOX
+    show: Закрыть крышку ящика
+    reset: Открыть крышку ящика
+
+patterncraft:
+  preview:
+    type: zoom
+    show: Рассмотреть стежки
+    reset: Показать всю вышивку
