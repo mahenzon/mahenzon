@@ -11,11 +11,11 @@ const { items } = Astro.props;
 ---
 
 <section id="open-source">
-  <h2>Мой вклад</h2>
+  <h2 class="contributions-title">Мой вклад</h2>
   <ul class="pulls">
     {items.map(({ project, pr, summary }) => (
       <li>
-        <a href={pr} target="_blank" rel="noopener noreferrer">
+        <a class="contribution" href={pr} target="_blank" rel="noopener noreferrer">
           <strong><PullRequest aria-hidden="true" /> {project}</strong>
           <span>
             {summary.split(/(`[^`]+`)/).map((part, index) =>

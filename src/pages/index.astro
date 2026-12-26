@@ -57,10 +57,10 @@ const channels = [
           <h1>Сурен<br />Хоренян</h1>
           <p>{role}</p>
           <div class="actions">
-            <a href="https://github.com/mahenzon" target="_blank" rel="noopener noreferrer">
+            <a class="hero-link primary" href="https://github.com/mahenzon" target="_blank" rel="noopener noreferrer">
               <GitHub aria-hidden="true" /> GitHub
             </a>
-            <a href={telegram} target="_blank" rel="noopener noreferrer">
+            <a class="hero-link" href={telegram} target="_blank" rel="noopener noreferrer">
               <Telegram aria-hidden="true" /> Написать
             </a>
           </div>
@@ -83,7 +83,7 @@ const channels = [
                   <Icon class:list={['badge', color]} aria-hidden="true" />
                   <strong>{title}</strong>
                   <span>{handle}</span>
-                  <Arrow aria-hidden="true" />
+                  <Arrow class="channel-arrow" aria-hidden="true" />
                 </a>
               </li>
             ))}
@@ -96,7 +96,7 @@ const channels = [
 
     <footer>
       <div class="wrap">
-        <h2>Написать мне</h2>
+        <h2 class="contact-title">Написать мне</h2>
         <div class="actions">
           <a href={telegram} target="_blank" rel="noopener noreferrer">
             <Telegram aria-hidden="true" /> Telegram

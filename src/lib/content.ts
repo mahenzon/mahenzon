@@ -1,11 +1,10 @@
-import { statSync } from 'node:fs';
-import { join } from 'node:path';
+import { readdirSync } from 'node:fs';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
 
 const text = z.string().trim().min(1);
 const pullRequest = text.regex(
-  /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/[1-9]\d*\/?$/,
+  /^https:\/\/github\.com\/[\w-]+\/(?!\.{1,2}\/)[\w.-]+\/pull\/[1-9]\d*\/?$/,
   'Expected a GitHub pull request URL',
 ).transform((url) => url.replace(/\/$/, ''));
 
@@ -17,12 +16,7 @@ const contribution = z.strictObject({
 
 export type Contribution = z.infer<typeof contribution>;
 
-const image = text
-  .regex(/^[\w-][\w.-]*\.(?:avif|webp|png|jpe?g)$/, 'Expected an image filename')
-  .pipe(z.string().refine(
-    (file) => statSync(join('public/assets/img/projects', file), { throwIfNoEntry: false })?.isFile(),
-    { error: 'Missing image in public/assets/img/projects' },
-  ));
+const image = text.regex(/^[\w-][\w.-]*\.(?:avif|webp|png|jpe?g)$/, 'Expected an image filename');
 
 const labels = { show: text, reset: text };
 const preview = z.discriminatedUnion('type', [
@@ -52,6 +46,24 @@ export function readContributions(source: string) {
   return contributions.parse(parse(source));
 }
 
-export function readProjects(source: string) {
-  return projects.parse(parse(source));
+function projectImages() {
+  // Match exact filename case even on a case-insensitive development machine.
+  const entries = readdirSync('public/assets/img/projects', { withFileTypes: true });
+  return new Set(entries.filter((entry) => entry.isFile()).map((entry) => entry.name));
+}
+
+export function readProjects(source: string, images?: ReadonlySet<string>) {
+  const items = projects.parse(parse(source));
+  if (!items.length) return items;
+
+  const available = images ?? projectImages();
+  for (const { slug, image, preview } of items) {
+    const files = preview && preview.type !== 'zoom' ? [image, preview.image] : [image];
+    for (const file of files) {
+      if (!available.has(file)) {
+        throw new Error(`projects.yaml (${slug}) missing public/assets/img/projects/${file}`);
+      }
+    }
+  }
+  return items;
 }
