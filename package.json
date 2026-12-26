@@ -5,6 +5,9 @@
   "engines": {
     "node": "^24.16.0"
   },
+  "allowScripts": {
+    "fsevents": false
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

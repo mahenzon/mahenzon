@@ -1,6 +1,6 @@
 # mahenzon.ru
 
-Статический лендинг на Astro. Нужен Node.js 24 версии 24.16 или новее в этой ветке.
+Статический лендинг на Astro. Нужен Node.js 24 (от 24.16).
 
 ```sh
 npm ci
@@ -52,3 +52,11 @@ npm run preview
 3. `npm run build` собирает сайт в `dist/`. Astro копирует [CNAME](public/CNAME), картинки, шрифты и [лицензии](public/assets/licenses/) из `public/`.
 
 `npm run preview` показывает результат последней сборки. Каталог проектов — отдельный сайт, его исходники для сборки не нужны.
+
+## GitHub Pages
+
+Перед переходом на Astro выберите **Settings → Pages → Build and deployment → Source → GitHub Actions**. Для публикации нужен результат сборки из `dist/`. В корне ветки больше нет готовой страницы.
+
+[Check landing page](.github/workflows/pages.yaml) запускает `npm run verify` для PR в `master` и при каждом обновлении этой ветки. Эти проверки ничего не публикуют.
+
+Чтобы опубликовать сайт, откройте **Actions → Check landing page → Run workflow**, выберите `master` и отметьте **Publish the verified master build to mahenzon.ru**. После успешной проверки GitHub Pages получит содержимое `dist/`.
