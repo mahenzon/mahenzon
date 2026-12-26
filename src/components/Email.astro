@@ -1,0 +1,19 @@
+---
+import Mail from '../icons/mail.svg';
+import Copy from '../icons/copy.svg';
+import Check from '../icons/check.svg';
+
+interface Props {
+  address: string;
+}
+
+const { address } = Astro.props;
+---
+
+<div class="email">
+  <a href={`mailto:${address}`}><Mail aria-hidden="true" /><span>{address}</span></a>
+  <button type="button" class="copy-email" hidden aria-label="Скопировать адрес почты" title="Скопировать адрес почты">
+    <Copy aria-hidden="true" /><Check aria-hidden="true" />
+  </button>
+  <span class="copy-status" role="status"></span>
+</div>

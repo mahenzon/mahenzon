@@ -23,3 +23,32 @@ const contributions = z.array(contribution).refine(
 export function readContributions(source: string) {
   return contributions.parse(parse(source));
 }
+
+const link = z.url({ protocol: /^https$/ });
+const links = z.record(text, link);
+const contacts = z.strictObject({
+  email: z.email(),
+  taplink: link,
+  catalogue: link.endsWith('/'),
+  telegram: link,
+  vk: link,
+  vkMessages: link,
+  github: link,
+  linkedin: link,
+  channels: z.array(z.strictObject({
+    title: text,
+    handle: text,
+    icon: z.enum(['telegram', 'youtube', 'vk']),
+    href: link,
+  })),
+  moreChannels: links,
+  community: links,
+  projects: links,
+  support: links,
+});
+
+export type Contacts = z.infer<typeof contacts>;
+
+export function readContacts(source: string) {
+  return contacts.parse(parse(source));
+}

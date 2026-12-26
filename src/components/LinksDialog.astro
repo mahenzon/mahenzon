@@ -1,0 +1,71 @@
+---
+import Arrow from '../icons/arrow-up-right.svg';
+import Close from '../icons/x.svg';
+import type { Contacts } from '../lib/content';
+import Email from './Email.astro';
+
+interface Props {
+  contacts: Contacts;
+}
+
+const { contacts } = Astro.props;
+const groups = [
+  [
+    { title: 'Профили и связь', links: {
+      'Написать в Telegram': contacts.telegram,
+      'Написать в ВК': contacts.vkMessages,
+      GitHub: contacts.github,
+      LinkedIn: contacts.linkedin,
+    } },
+    { title: 'Каналы и блоги', links: {
+      ...Object.fromEntries(contacts.channels.map(({ title, href }) => [title, href])),
+      ...contacts.moreChannels,
+    } },
+  ],
+  [
+    { title: 'Сообщества', links: contacts.community },
+    { title: 'Проекты', links: { 'Каталог проектов': contacts.catalogue, ...contacts.projects } },
+    { title: 'Поддержать', links: contacts.support },
+  ],
+];
+---
+
+<dialog id="links" aria-labelledby="links-title">
+  <div class="links-header">
+    <img src="/assets/img/photo.webp" alt="" width="58" height="58" />
+    <div>
+      <h2 id="links-title" tabindex="-1">Все ссылки</h2>
+      <Email address={contacts.email} />
+    </div>
+    <form method="dialog">
+      <button type="submit" class="links-close" aria-label="Закрыть"><Close aria-hidden="true" /></button>
+    </form>
+  </div>
+  <div class="links-body">
+    <div class="links-columns">
+      {groups.map((column) => (
+        <div>
+          {column.map(({ title, links }) => (
+            <div class="links-group">
+              <h3>{title}</h3>
+              <ul>
+                {Object.entries(links).map(([label, href]) => (
+                  <li>
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      {label} <Arrow aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+    <a class="taplink" href={contacts.taplink} target="_blank" rel="noopener noreferrer">
+      Открыть в Taplink <Arrow aria-hidden="true" />
+    </a>
+  </div>
+</dialog>
+
+<script src="../scripts/contacts.ts"></script>

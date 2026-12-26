@@ -1,26 +1,28 @@
 ---
 import Contributions from '../components/Contributions.astro';
+import Email from '../components/Email.astro';
+import LinksDialog from '../components/LinksDialog.astro';
 import Projects from '../components/Projects.astro';
 import { Content as About } from '../content/about.md';
+import contactsYaml from '../content/contacts.yaml?raw';
 import contributionsYaml from '../content/contributions.yaml?raw';
 import Up from '../icons/arrow-up.svg';
 import Arrow from '../icons/arrow-up-right.svg';
 import GitHub from '../icons/brand-github.svg';
+import Links from '../icons/links.svg';
 import Telegram from '../icons/brand-telegram.svg';
 import VK from '../icons/brand-vk.svg';
 import YouTube from '../icons/brand-youtube.svg';
-import { readContributions } from '../lib/content';
+import { readContacts, readContributions } from '../lib/content';
 import '../styles/profile.css';
+import '../styles/contacts.css';
 
 const role = 'Бэкенд-разработчик на Python';
 const title = `Сурен Хоренян · ${role}`;
-const telegram = 'https://t.me/mahenzon';
+const contacts = readContacts(contactsYaml);
 const contributions = readContributions(contributionsYaml);
-const channels = [
-  { title: 'Telegram', handle: '@Khorenyan', href: 'https://t.me/Khorenyan', icon: Telegram, color: 'telegram' },
-  { title: 'YouTube', handle: '@SurenKhorenyan', href: 'https://www.youtube.com/@SurenKhorenyan/', icon: YouTube, color: 'youtube' },
-  { title: 'Группа ВК', handle: 'SurenKhorenyan', href: 'https://vk.com/SurenKhorenyan', icon: VK, color: 'vk' },
-];
+const icons = { telegram: Telegram, youtube: YouTube, vk: VK };
+const channels = contacts.channels.map((channel) => ({ ...channel, Icon: icons[channel.icon] }));
 ---
 
 <!doctype html>
@@ -57,11 +59,14 @@ const channels = [
           <h1>Сурен<br />Хоренян</h1>
           <p>{role}</p>
           <div class="actions">
-            <a class="hero-link primary" href="https://github.com/mahenzon" target="_blank" rel="noopener noreferrer">
+            <a class="hero-link primary" href={contacts.github} target="_blank" rel="noopener noreferrer">
               <GitHub aria-hidden="true" /> GitHub
             </a>
-            <a class="hero-link" href={telegram} target="_blank" rel="noopener noreferrer">
+            <a class="hero-link" href={contacts.telegram} target="_blank" rel="noopener noreferrer">
               <Telegram aria-hidden="true" /> Написать
+            </a>
+            <a class="hero-link all-links" href={contacts.taplink} aria-haspopup="dialog" aria-controls="links">
+              <Links aria-hidden="true" /> Все ссылки
             </a>
           </div>
         </div>
@@ -77,10 +82,10 @@ const channels = [
         <div class="channels">
           <h2>Мои каналы</h2>
           <ul>
-            {channels.map(({ title, href, handle, icon: Icon, color }) => (
+            {channels.map(({ title, href, handle, Icon, icon }) => (
               <li>
                 <a href={href} target="_blank" rel="noopener noreferrer">
-                  <Icon class:list={['badge', color]} aria-hidden="true" />
+                  <Icon class:list={['badge', icon]} aria-hidden="true" />
                   <strong>{title}</strong>
                   <span>{handle}</span>
                   <Arrow class="channel-arrow" aria-hidden="true" />
@@ -91,22 +96,24 @@ const channels = [
         </div>
       </section>
       {contributions.length > 0 && <Contributions items={contributions} />}
-      <Projects />
+      <Projects catalogue={contacts.catalogue} />
     </main>
 
     <footer>
       <div class="wrap">
         <h2 class="contact-title">Написать мне</h2>
         <div class="actions">
-          <a href={telegram} target="_blank" rel="noopener noreferrer">
+          <a href={contacts.telegram} target="_blank" rel="noopener noreferrer">
             <Telegram aria-hidden="true" /> Telegram
           </a>
-          <a href="https://vk.com/mahenzon" target="_blank" rel="noopener noreferrer">
+          <a href={contacts.vk} target="_blank" rel="noopener noreferrer">
             <VK aria-hidden="true" /> ВКонтакте
           </a>
+          <Email address={contacts.email} />
         </div>
         <a class="top" href="#top" aria-label="Наверх"><Up aria-hidden="true" /></a>
       </div>
     </footer>
+    <LinksDialog contacts={contacts} />
   </body>
 </html>

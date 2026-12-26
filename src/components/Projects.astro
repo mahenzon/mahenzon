@@ -11,7 +11,11 @@ import { readCatalogue, syncCatalogue } from '../lib/catalogue';
 import { readProjects } from '../lib/projects';
 import CameraPreview from './CameraPreview.astro';
 
-const catalogue = 'https://all.mahenzon.ru/ru/';
+interface Props {
+  catalogue: string;
+}
+
+const { catalogue } = Astro.props;
 const data = import.meta.env.DEV ? syncCatalogue(source) : readCatalogue();
 const projects = readProjects(source, previews, data);
 ---

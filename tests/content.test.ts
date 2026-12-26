@@ -2,13 +2,23 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { stringify } from 'yaml';
-import { readContributions } from '../src/lib/content.ts';
+import { readContacts, readContributions } from '../src/lib/content.ts';
 
 const change = {
   project: 'Tool',
   pr: 'https://github.com/example/tool/pull/42',
   summary: 'Added a new option.',
 };
+
+await test('contact details use a valid mailbox and HTTPS destinations', () => {
+  const source = readFileSync('src/content/contacts.yaml', 'utf8');
+  const contacts = readContacts(source);
+  const updated = { ...contacts, email: 'new@example.org' };
+  assert.equal(readContacts(stringify(updated)).email, updated.email);
+  assert.throws(() => readContacts(stringify({ ...contacts, email: 'missing-domain' })));
+  assert.throws(() => readContacts(stringify({ ...contacts, community: { Test: 'javascript:void(0)' } })));
+  assert.throws(() => readContacts(stringify({ ...contacts, catalogue: 'https://example.org/ru' })));
+});
 
 await test('the contribution list is valid and can be empty', () => {
   readContributions(readFileSync('src/content/contributions.yaml', 'utf8'));
