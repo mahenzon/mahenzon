@@ -25,26 +25,19 @@ export function readContributions(source: string) {
 }
 
 const link = z.url({ protocol: /^https$/ });
-const links = z.record(text, link);
 const contacts = z.strictObject({
   email: z.email(),
-  taplink: link,
+  taplink: z.url({ protocol: /^https$/, hostname: /^taplink\.cc$/ }),
   catalogue: link.endsWith('/'),
   telegram: link,
   vk: link,
-  vkMessages: link,
   github: link,
-  linkedin: link,
   channels: z.array(z.strictObject({
     title: text,
     handle: text,
     icon: z.enum(['telegram', 'youtube', 'vk']),
     href: link,
   })),
-  moreChannels: links,
-  community: links,
-  projects: links,
-  support: links,
 });
 
 export type Contacts = z.infer<typeof contacts>;

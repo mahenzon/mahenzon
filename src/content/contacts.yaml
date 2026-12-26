@@ -4,11 +4,9 @@ catalogue: https://all.mahenzon.ru/ru/
 
 telegram: https://t.me/mahenzon
 vk: https://vk.com/mahenzon
-vkMessages: https://vk.me/mahenzon
 github: https://github.com/mahenzon
-linkedin: https://www.linkedin.com/in/mahenzon/
 
-# Также видны на главной в разделе «Мои каналы».
+# Только блок «Мои каналы». Полный список редактируется в Taplink.
 channels:
   - title: Telegram
     icon: telegram
@@ -22,28 +20,3 @@ channels:
     icon: vk
     handle: SurenKhorenyan
     href: https://vk.com/SurenKhorenyan
-
-# Остальные ссылки из https://taplink.cc/mahenzon
-moreChannels:
-  RUTUBE: https://rutube.ru/u/Suren/
-  Дзен: https://dzen.ru/suren
-  Teletype: https://teletype.in/@mahenzon
-  Сурен про код: https://www.youtube.com/@СуренПро
-  Лайфстайл: https://www.youtube.com/@SurenLife
-
-community:
-  Чат в Telegram: https://t.me/SurenTalk
-  Discord: https://discord.com/invite/ZuXTwaAbwF
-
-projects:
-  Python ПРОрыв: https://web.mahenzon.ru/
-  Алгоритмы на Boosty: https://boosty.to/mahenzon?postsTagsIds=10386914
-
-support:
-  Boosty: https://boosty.to/mahenzon
-  DonationAlerts: https://www.donationalerts.com/r/mahenzon
-  Сбор в Т-Банке: https://tinkoff.ru/cf/6kbKWtKhapM
-  Tribute: https://t.me/tribute/app?startapp=d6Jd
-  Sponsr: https://sponsr.ru/suren/
-  CloudTips: https://pay.cloudtips.ru/p/9a8fa641
-  Список желаний: https://ohmywishes.ru/users/e263f39c299994c341696221

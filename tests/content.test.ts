@@ -16,7 +16,9 @@ await test('contact details use a valid mailbox and HTTPS destinations', () => {
   const updated = { ...contacts, email: 'new@example.org' };
   assert.equal(readContacts(stringify(updated)).email, updated.email);
   assert.throws(() => readContacts(stringify({ ...contacts, email: 'missing-domain' })));
-  assert.throws(() => readContacts(stringify({ ...contacts, community: { Test: 'javascript:void(0)' } })));
+  assert.throws(() => readContacts(stringify({ ...contacts, telegram: 'javascript:void(0)' })));
+  assert.throws(() => readContacts(stringify({ ...contacts, taplink: 'https://taplink.cc.example.org/user' })));
+  assert.throws(() => readContacts(stringify({ ...contacts, taplink: 'http://taplink.cc/user' })));
   assert.throws(() => readContacts(stringify({ ...contacts, catalogue: 'https://example.org/ru' })));
 });
 
