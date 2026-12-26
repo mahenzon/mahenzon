@@ -89,6 +89,7 @@ nav {
 }
 
 nav a { padding-block: 7px; }
+.pulls-link abbr { display: none; text-decoration: none; }
 
 .brand {
   margin-right: auto;
@@ -394,11 +395,12 @@ footer :where(a) { min-height: 38px; }
 }
 
 @media (width <= 360px) {
-  .open-link { display: none; }
+  .pulls-link span { display: none; }
+  .pulls-link abbr { display: inline; }
   .brand { font-size: 1rem; }
   .channels a { font-size: 0.875rem; gap: 0.45em; }
   .channels span { font-size: 0.75rem; }
-  .heading h2 { font-size: 1.4375rem; }
+  .contributions-title, .heading h2 { font-size: 1.4375rem; }
   .heading a { font-size: 0.8125rem; }
   .projects h3 { font-size: 1.125rem; }
   .preview-toggle { width: 30px; }

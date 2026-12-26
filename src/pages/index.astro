@@ -31,12 +31,12 @@ const channels = contacts.channels.map((channel) => ({ ...channel, Icon: icons[c
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content="Пишу веб-сервисы и ботов для Telegram, программирую роборуку и участвую в опенсорсе. Мои проекты, каналы и контакты." />
+    <meta name="description" content="Пишу веб-сервисы и ботов для Telegram, программирую роборуку. Мои проекты, каналы и контакты." />
     <meta name="theme-color" content="#d3dfee" />
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content="Мои проекты, вклад в опенсорс и контакты." />
+    <meta property="og:description" content="Мои проекты, недавние пул-реквесты и контакты." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:url" content={Astro.site?.href} />
@@ -49,7 +49,12 @@ const channels = contacts.channels.map((channel) => ({ ...channel, Icon: icons[c
       <nav class="wrap" aria-label="На странице">
         <a class="brand" href="#top">mahenzon<span>.ru</span></a>
         <a href="#about">Обо мне</a>
-        {contributions.length > 0 && <a class="open-link" href="#open-source">Опенсорс</a>}
+        {contributions.length > 0 && (
+          <a class="pulls-link" href="#open-source">
+            <span>Пул-реквесты</span>
+            <abbr title="Пул-реквесты">PR</abbr>
+          </a>
+        )}
         <a href="#projects">Проекты</a>
       </nav>
       <div class="wrap hero">
