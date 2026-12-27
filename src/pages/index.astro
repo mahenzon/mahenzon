@@ -36,7 +36,7 @@ const channels = contacts.channels.map((channel) => ({ ...channel, Icon: icons[c
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content="Мои проекты, недавние пул-реквесты и контакты." />
+    <meta property="og:description" content="Чем я занимаюсь, что недавно сделал и как со мной связаться." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:url" content={Astro.site?.href} />
@@ -49,12 +49,7 @@ const channels = contacts.channels.map((channel) => ({ ...channel, Icon: icons[c
       <nav class="wrap" aria-label="На странице">
         <a class="brand" href="#top">mahenzon<span>.ru</span></a>
         <a href="#about">Обо мне</a>
-        {contributions.length > 0 && (
-          <a class="pulls-link" href="#open-source">
-            <span>Пул-реквесты</span>
-            <abbr title="Пул-реквесты">PR</abbr>
-          </a>
-        )}
+        {contributions.length > 0 && <a href="#open-source">Недавнее</a>}
         <a href="#projects">Проекты</a>
       </nav>
       <div class="wrap hero">
