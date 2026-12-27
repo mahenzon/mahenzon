@@ -1,6 +1,22 @@
+- project: K3D Kalibrators
+  pr: https://github.com/dmitry-sorkin/k3d-orca-plugins/pull/8
+  summary: Добавил калибровку Pressure Advance для принтеров Bambu Lab.
+
+- project: Django Modern REST
+  pr: https://github.com/wemake-services/django-modern-rest/pull/1944
+  summary: Исправил импорт `dmr` и плагина Pydantic без `faker` и `polyfactory`.
+
 - project: Fluidd
   pr: https://github.com/fluidd-core/fluidd/pull/2093
   summary: Починил подключение к 3D-принтеру в старых версиях Safari.
+
+- project: sse-starlette
+  pr: https://github.com/sysid/sse-starlette/pull/202
+  summary: Убрал зависимость тестов пинга от нагрузки на CI.
+
+- project: Taskiq
+  pr: https://github.com/taskiq-python/taskiq/pull/606
+  summary: Заменил `izulu` своим базовым классом исключений.
 
 - project: Pydantic Settings
   pr: https://github.com/pydantic/pydantic-settings/pull/724
@@ -9,7 +25,3 @@
 - project: FastStream
   pr: https://github.com/ag2ai/faststream/pull/2328
   summary: Добавил метод `stop()` для брокера и подписчика.
-
-- project: sse-starlette
-  pr: https://github.com/sysid/sse-starlette/pull/202
-  summary: Убрал зависимость тестов пинга от нагрузки на CI.
