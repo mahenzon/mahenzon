@@ -2,11 +2,6 @@
 import source from '../content/projects.yaml?raw';
 import previews from '../content/project-previews.yaml?raw';
 import Arrow from '../icons/arrow-up-right.svg';
-import Moon from '../icons/moon.svg';
-import Rotate from '../icons/rotate-3d.svg';
-import Sun from '../icons/sun.svg';
-import ZoomIn from '../icons/zoom-in.svg';
-import ZoomOut from '../icons/zoom-out.svg';
 import { readCatalogue, syncCatalogue } from '../lib/catalogue';
 import { readProjects } from '../lib/projects';
 import CameraPreview from './CameraPreview.astro';
@@ -32,17 +27,7 @@ const projects = readProjects(source, previews, data);
       <article>
         <div class="preview" data-project={slug} data-effect={preview?.type}>
           <img src={`/assets/img/projects/${image}`} alt={alt} />
-          {preview?.type === 'camera' && <CameraPreview day={preview.day} night={preview.night} />}
-          {preview && 'image' in preview && (
-            <img src={`/assets/img/projects/${preview.image}`} alt={preview.alt} hidden />
-          )}
-          {preview && 'show' in preview && (
-            <button class="preview-toggle" type="button" aria-label={preview.show} data-next={preview.reset} hidden>
-              {preview.type === 'swap' && <Rotate aria-hidden="true" />}
-              {preview.type === 'zoom' && <><ZoomIn aria-hidden="true" /><ZoomOut aria-hidden="true" /></>}
-              {preview.type === 'light' && <><Moon aria-hidden="true" /><Sun aria-hidden="true" /></>}
-            </button>
-          )}
+          {preview && <CameraPreview day={preview.day} night={preview.night} />}
         </div>
         <h3>
           <a href={`${catalogue}projects/${slug}/`} target="_blank" rel="noopener noreferrer">
@@ -54,5 +39,3 @@ const projects = readProjects(source, previews, data);
     ))}
   </div>
 </section>
-
-<script src="../scripts/previews.ts"></script>

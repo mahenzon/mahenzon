@@ -5,23 +5,11 @@
     "alt": "В BroGlow один из трёх агентов ждёт ответа, на настольном светофоре горит красный",
     "image": "catalogue-broglow.png"
   },
-  "modubox": {
-    "title": "ModuBOX Configurator",
-    "summary": "Соберите ящик в 3D и получите список деталей для раскроя.",
-    "alt": "3D-модель ящика ModuBOX с поднятой крышкой",
-    "image": "catalogue-modubox.png"
-  },
   "open-360-link": {
     "title": "Open 360 Link",
     "summary": "Управляйте веб-камерой Insta360 Link без интернета и сохраняйте ракурсы.",
     "alt": "В Open 360 Link сохранены два ракурса — общий план студии и микрофон крупным планом",
     "image": "catalogue-open-360-link.webp"
-  },
-  "patterncraft": {
-    "title": "PatternCraft",
-    "summary": "Превратите фото в схему вышивки крестом с палитрой DMC.",
-    "alt": "На цветке сидит вышитая крестиком бабочка с фиолетовыми, красными и жёлтыми крыльями",
-    "image": "catalogue-patterncraft.webp"
   },
   "python-breakthrough": {
     "title": "Python ПРОрыв",

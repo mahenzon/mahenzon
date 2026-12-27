@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
@@ -21,10 +21,10 @@ await test('saved projects and interactive previews work without the sibling rep
 
 await test('slug order controls the landing, with optional per-project overrides', () => {
   const selection = '- other\n- slug: tool\n  summary: Custom';
-  const previews = 'other:\n  preview: {type: zoom, show: Enlarge, reset: Reset}';
+  const previews = 'other:\n  alt: Custom cover';
   const result = readProjects(selection, previews, catalogue, images);
   assert.deepEqual(result.map((project) => project.title), ['Other', 'Tool']);
-  assert.equal(result[0]?.preview?.type, 'zoom');
+  assert.equal(result[0]?.alt, 'Custom cover');
   assert.deepEqual(result[1], { slug: 'tool', ...tool, summary: 'Custom' });
   assert.deepEqual(readProjects('[]', '{}', {}, images), []);
 });
@@ -38,25 +38,17 @@ await test('rejects duplicate, unknown and malformed slugs and misspelled overri
   assert.throws(() => readSelection('- slug: tool\n  summery: Typo'));
 });
 
-await test('images match exact filenames and two-state previews require both files and labels', () => {
-  const swap = { type: 'swap', show: 'Next', reset: 'Previous', alt: 'Night' };
-  const bad = [
-    { image: 'missing.png' }, { image: 'Tool.avif' }, { image: '../photo.webp' },
-    { preview: swap }, { preview: { ...swap, image: 'missing.avif' } },
-    { preview: { type: 'zoom', show: 'Enlarge' } },
-  ];
-  for (const fields of bad) {
-    assert.throws(() => readProjects('- tool', stringify({ tool: fields }), catalogue, images));
+await test('images must match exact filenames in the project directory', () => {
+  for (const image of ['missing.png', 'Tool.avif', '../photo.webp']) {
+    assert.throws(() => readProjects('- tool', stringify({ tool: { image } }), catalogue, images));
   }
-  const preview = { ...swap, image: 'night.avif' };
-  const [project] = readProjects('- tool', stringify({ tool: { preview } }), catalogue, images);
-  assert.deepEqual(project?.preview, preview);
 });
 
 await test('camera controls keep the interface cover and require both scene files', () => {
   const preview = { type: 'camera', day: 'day.avif', night: 'night.avif' };
   const config = stringify({ tool: { preview } });
   assert.throws(() => readProjects('- tool', config, catalogue, images), /day.avif/);
+  assert.throws(() => readProjects('- tool', config, catalogue, new Set([tool.image, 'day.avif'])), /night.avif/);
   const [project] = readProjects('- tool', config, catalogue, new Set([...images, 'day.avif']));
   assert.deepEqual(project, { slug: 'tool', ...tool, preview });
 });
@@ -92,6 +84,27 @@ await test('catalogue changes update the cached title and image and work without
   assert.deepEqual(readCatalogue(options.snapshot), updated);
 });
 
+await test('sync prunes only previously generated covers when a project leaves the selection', (t) => {
+  const { options } = fixture(t);
+  syncCatalogue('- tool', options);
+  writeFileSync(join(options.images, 'studio.avif'), 'manual');
+  writeFileSync(join(options.images, 'catalogue-other.jpg'), 'untracked');
+
+  assert.deepEqual(syncCatalogue('[]', options), {});
+  assert.deepEqual(readCatalogue(options.snapshot), {});
+  assert.deepEqual(readdirSync(options.images).sort(), ['catalogue-other.jpg', 'studio.avif']);
+});
+
+await test('changing the cover format removes the old generated image', (t) => {
+  const { folder, assets, options } = fixture(t);
+  syncCatalogue('- tool', options);
+  writeFileSync(join(assets, 'tool.png'), 'replacement');
+  writeFileSync(join(folder, 'project.yaml'), 'image: tool.png');
+  syncCatalogue('- tool', options);
+  assert.equal(readCatalogue(options.snapshot).tool?.image, 'catalogue-tool.png');
+  assert.deepEqual(readdirSync(options.images), ['catalogue-tool.png']);
+});
+
 await test('drafts, missing covers and invalid projects never replace a good snapshot', (t) => {
   const { folder, options } = fixture(t);
   const before = syncCatalogue('- tool', options);
@@ -103,4 +116,5 @@ await test('drafts, missing covers and invalid projects never replace a good sna
   assert.throws(() => syncCatalogue('- tool', options), /image filename/);
   assert.throws(() => syncCatalogue('- missing', options), /Unknown catalogue project/);
   assert.deepEqual(readCatalogue(options.snapshot), before);
+  assert.equal(readFileSync(join(options.images, 'catalogue-tool.avif'), 'utf8'), 'fixture');
 });

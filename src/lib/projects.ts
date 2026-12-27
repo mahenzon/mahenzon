@@ -12,12 +12,7 @@ const cover = z.strictObject({ ...translation.shape, image });
 export const catalogueSchema = z.record(slug, cover);
 export type Catalogue = z.infer<typeof catalogueSchema>;
 
-const labels = { show: text, reset: text };
-const preview = z.discriminatedUnion('type', [
-  z.strictObject({ type: z.literal('camera'), day: image, night: image }),
-  z.strictObject({ type: z.literal('zoom'), ...labels }),
-  z.strictObject({ type: z.enum(['swap', 'light']), ...labels, image, alt: text }),
-]);
+const preview = z.strictObject({ type: z.literal('camera'), day: image, night: image });
 const card = cover.extend({ slug, preview: preview.optional() });
 const overrides = card.omit({ slug: true }).partial();
 const selection = z.array(z.union([
@@ -52,9 +47,7 @@ export function readProjects(
     }
     const result = card.parse({ ...project, ...defaults[slug], ...item });
     const files = [result.image];
-    const effect = result.preview;
-    if (effect?.type === 'camera') files.push(effect.day, effect.night);
-    if (effect && 'image' in effect) files.push(effect.image);
+    if (result.preview) files.push(result.preview.day, result.preview.night);
     for (const file of files) {
       if (!available.has(file)) {
         throw new Error(`projects.yaml (${slug}) missing ${imageDirectory}/${file}`);

@@ -4,19 +4,3 @@ open-360-link:
     type: camera
     day: studio-day.avif
     night: studio-night.avif
-
-modubox:
-  image: modubox-open.avif
-  alt: Открытый ящик ModuBOX
-  preview:
-    type: swap
-    image: modubox-closed.avif
-    alt: Закрытый ящик ModuBOX
-    show: Закрыть крышку ящика
-    reset: Открыть крышку ящика
-
-patterncraft:
-  preview:
-    type: zoom
-    show: Рассмотреть стежки
-    reset: Показать всю вышивку
