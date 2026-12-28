@@ -26,12 +26,14 @@ jobs:
       - run: npm ci
       - run: npm run verify
       - uses: actions/upload-pages-artifact@v5
-        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/master'
+        if: &publish >-
+          github.ref == 'refs/heads/master' &&
+          (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
         with:
           path: dist
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/master'
+    if: *publish
     needs: build
     runs-on: ubuntu-latest
     permissions:
