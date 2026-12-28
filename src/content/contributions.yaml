@@ -1,10 +1,10 @@
 - project: K3D Kalibrators
   pr: https://github.com/dmitry-sorkin/k3d-orca-plugins/pull/8
-  summary: Добавил калибровку Pressure Advance для принтеров Bambu Lab.
+  summary: Добавил калибровку Pressure Advance для принтеров Bambu Lab. Предварительно трифакториал проект и внес фиксы в основные фичи.
 
 - project: Django Modern REST
   pr: https://github.com/wemake-services/django-modern-rest/pull/1944
-  summary: Исправил импорт `dmr` и плагина Pydantic без `faker` и `polyfactory`.
+  summary: Поправил импорты `dmr`, чтобы не тянуть `faker` и `polyfactory` лишний раз.
 
 - project: Fluidd
   pr: https://github.com/fluidd-core/fluidd/pull/2093
@@ -16,11 +16,11 @@
 
 - project: Taskiq
   pr: https://github.com/taskiq-python/taskiq/pull/606
-  summary: Заменил `izulu` своим базовым классом исключений.
+  summary: "Убрал лишнюю зависимость: заменил `izulu` своим базовым классом исключений."
 
 - project: Pydantic Settings
   pr: https://github.com/pydantic/pydantic-settings/pull/724
-  summary: Научил библиотеку читать настройки прямо из пакета.
+  summary: Научил библиотеку читать настройки прямо из пакета независимо от файловой системы.
 
 - project: FastStream
   pr: https://github.com/ag2ai/faststream/pull/2328
