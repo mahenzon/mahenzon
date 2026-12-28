@@ -1,6 +1,6 @@
 - project: K3D Kalibrators
   pr: https://github.com/dmitry-sorkin/k3d-orca-plugins/pull/8
-  summary: Добавил калибровку Pressure Advance для принтеров Bambu Lab. Предварительно трифакториал проект и внес фиксы в основные фичи.
+  summary: Добавил калибровку Pressure Advance для принтеров Bambu Lab. Предварительно отрефакторил проект и внес фиксы в основные фичи.
 
 - project: Django Modern REST
   pr: https://github.com/wemake-services/django-modern-rest/pull/1944
